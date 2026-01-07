@@ -35,7 +35,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose, onSave })
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (formData.sku && formData.size) {
+    if (formData.sku) {
       onSave({
         ...formData as Product,
         id: product?.id || `p-${Date.now()}`,
@@ -65,20 +65,9 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose, onSave })
                   type="text" 
                   required
                   value={formData.sku}
-                  onChange={e => setFormData(p => ({ ...p, sku: e.target.value }))}
+                  onChange={e => setFormData(p => ({ ...p, sku: e.target.value }))} 
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-blue-500 outline-none font-medium"
                 />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-500 uppercase mb-1.5 tracking-wider">Category</label>
-                <select 
-                  value={formData.category}
-                  onChange={e => setFormData(p => ({ ...p, category: e.target.value as Category }))}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-blue-500 outline-none"
-                >
-                  {Object.values(Category).map(cat => <option key={cat} value={cat}>{cat}</option>)}
-                </select>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
@@ -86,7 +75,6 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose, onSave })
                   <label className="block text-xs font-bold text-slate-500 uppercase mb-1.5 tracking-wider">Size (oz)</label>
                   <input 
                     type="text" 
-                    required
                     value={formData.size}
                     onChange={e => setFormData(p => ({ ...p, size: e.target.value }))}
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -96,7 +84,6 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose, onSave })
                   <label className="block text-xs font-bold text-slate-500 uppercase mb-1.5 tracking-wider">Type / Spec</label>
                   <input 
                     type="text" 
-                    required
                     value={formData.spec}
                     onChange={e => setFormData(p => ({ ...p, spec: e.target.value }))}
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-blue-500 outline-none"
@@ -138,6 +125,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose, onSave })
               <input 
                 type="number" 
                 value={formData.caseQty}
+                onWheel={e => e.currentTarget.blur()}
                 onChange={e => setFormData(p => ({ ...p, caseQty: parseInt(e.target.value) || 0 }))}
                 className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-blue-500 outline-none font-bold"
               />
@@ -147,6 +135,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose, onSave })
               <input 
                 type="number" 
                 value={formData.palletQty}
+                onWheel={e => e.currentTarget.blur()}
                 onChange={e => setFormData(p => ({ ...p, palletQty: parseInt(e.target.value) || 0 }))}
                 className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-blue-500 outline-none font-bold"
               />

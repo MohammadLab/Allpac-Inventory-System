@@ -7,15 +7,18 @@ function createWindow() {
     width: 1280,
     height: 800,
     title: "Allpac Internal Systems",
-    icon: path.join(__dirname, 'icon.png'),
     webPreferences: {
       nodeIntegration: true,
       contextIsolation: false
     }
   });
 
-  // In production, we load the index.html. In dev, we can load localhost
-  win.loadFile('index.html');
+  const devServerUrl = process.env.VITE_DEV_SERVER_URL;
+  if (devServerUrl) {
+    win.loadURL(devServerUrl);
+  } else {
+    win.loadFile(path.join(__dirname, 'dist', 'index.html'));
+  }
   
   // Remove default menu for a clean "Native App" look
   win.setMenuBarVisibility(false);
