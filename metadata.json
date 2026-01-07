@@ -1,0 +1,19 @@
+{
+  "name": "Allpac Internal Systems",
+  "short_name": "Allpac",
+  "description": "Manufacturing & Logistics automation platform for Allpac.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#3b82f6",
+  "icons": [
+    {
+      "src": "https://img.icons8.com/color/512/factory.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

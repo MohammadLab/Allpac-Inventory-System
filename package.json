@@ -1,0 +1,31 @@
+{
+  "name": "allpac-inventory-system",
+  "version": "1.5.0",
+  "description": "Allpac Manufacturing Inventory & Logistics System",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:exe": "electron-builder build --windows"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.7",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "recharts": "^3.6.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.2",
+    "electron": "^28.2.0",
+    "electron-builder": "^24.9.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1"
+  },
+  "build": {
+    "appId": "com.allpac.inventory",
+    "productName": "Allpac Systems",
+    "win": {
+      "target": "portable",
+      "icon": "https://img.icons8.com/color/512/factory.png"
+    }
+  }
+}
