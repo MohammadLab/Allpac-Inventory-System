@@ -3,7 +3,7 @@ import React, { useMemo } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import { Product, InventoryItem, WorkOrder, WorkOrderStatus, Machine } from '../types';
 import { calculateStockBreakdown } from '../services/inventoryService';
-
+// Props for the Dashboard Component
 interface DashboardProps {
   products: Product[];
   inventory: InventoryItem[];
@@ -14,6 +14,7 @@ interface DashboardProps {
   onNavigateToProduct: (productId: string) => void;
 }
 
+// Dashboard component displaying key metrics and inventory chart
 const Dashboard: React.FC<DashboardProps> = ({ 
   products, 
   inventory, 
@@ -37,6 +38,8 @@ const Dashboard: React.FC<DashboardProps> = ({
     }).filter(Boolean);
   }, [inventory, products]);
 
+
+  // Calculate key statistics
   const stats = useMemo(() => {
     const totalPallets = inventory.reduce((sum, item) => {
       const product = products.find(p => p.id === item.productId);
@@ -121,7 +124,7 @@ const Dashboard: React.FC<DashboardProps> = ({
       <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
         <h3 className="text-lg font-semibold text-slate-800 mb-6">Inventory Levels by Pallet <span className="text-xs font-normal text-slate-400 ml-2">(Click bars to navigate)</span></h3>
         <div className="h-80">
-          <ResponsiveContainer width="100%" height="100%">
+          <ResponsiveContainer width="100%" height="100%"> 
             <BarChart data={chartData}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
               <XAxis dataKey="name" stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
@@ -129,17 +132,17 @@ const Dashboard: React.FC<DashboardProps> = ({
               <Tooltip 
                 contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
                 cursor={{ fill: '#f8fafc' }}
-              />
-              <Bar 
-                dataKey="pallets" 
+              />  
+              <Bar
+                dataKey="pallets"
                 radius={[4, 4, 0, 0]}
                 style={{ cursor: 'pointer' }}
-                onClick={(data) => {
+                onClick={(data) => {  
                   if (data && data.id) onNavigateToProduct(data.id);
                 }}
               >
                 {chartData.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={entry?.status === 'Low' ? '#f43f5e' : '#3b82f6'} />
+                  <Cell key={`cell-${index}`} fill={entry?.status === 'Low' ? '#f43f5e' : '#3b82f6'}/>
                 ))}
               </Bar>
             </BarChart>
